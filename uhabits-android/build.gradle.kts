@@ -82,6 +82,7 @@ android {
         debug {
             enableUnitTestCoverage = true
             applicationIdSuffix = ".arinze"
+            resValue("string", "app_name","Kris_uhabits")
         }
     }
 
