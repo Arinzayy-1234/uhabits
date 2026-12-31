@@ -23,6 +23,11 @@
 
 Do **not** make drive-by whitespace, formatting, or import-order edits in existing files — they cause unnecessary merge conflicts.
 
+## Build & Test Split Rule (Credit-Conscious Workflow)
+
+- The agent **MUST** always run the relevant Gradle unit tests (`:uhabits-core:jvmTest`, `:uhabits-android:testDebugUnitTest`, etc.) itself to verify a fix works before reporting completion.
+- The agent **MUST NOT** run `:uhabits-android:assembleDebug` or `adb install -r`; the user handles rebuilding the APK and pushing it to their phone locally after receiving the agent's green light.
+
 ## Post-Merge Verification Gate (Summary)
 
 Every `upstream/dev` merge must pass `:uhabits-core:jvmTest`, conditional `:uhabits-core:jsTest`, `:uhabits-android:assembleDebug`, `:uhabits-android:testDebugUnitTest`, and a **physical Android device** spot-check (preferred over the emulator on this 8 GB RAM / dual-core machine). Do **not** use `lint` as the merge gate (`compileLint` runs `updateTranslators`). See `kris-uhabits-merge` for the single-source command list.
