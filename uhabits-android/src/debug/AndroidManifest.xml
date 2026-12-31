@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:label="@string/kris_debug_app_label"
+        tools:replace="android:label">
+
+        <activity
+            android:name=".activities.habits.list.ListHabitsActivity"
+            android:label="@string/kris_debug_app_label"
+            tools:replace="android:label" />
+
+        <activity-alias
+            android:name=".MainActivity"
+            android:label="@string/kris_debug_app_label"
+            android:targetActivity=".activities.habits.list.ListHabitsActivity"
+            tools:replace="android:label" />
+    </application>
+
+</manifest>
