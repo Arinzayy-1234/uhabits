@@ -19,3 +19,6 @@ node_modules
 crowdin.yml
 kotlin-js-store
 .kotlin
+*.jks
+*.keystore
+keystore.properties
