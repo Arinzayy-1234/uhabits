@@ -120,7 +120,7 @@ class ShowHabitActivity : AppCompatActivity(), CommandRunner.Listener {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        return menu.onOptionsItemSelected(item)
+        return menu.onOptionsItemSelected(item) || super.onOptionsItemSelected(item)
     }
 
     override fun onResume() {

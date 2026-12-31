@@ -261,6 +261,14 @@ class EditHabitActivity : AppCompatActivity() {
         }
     }
 
+    override fun onSupportNavigateUp(): Boolean {
+        if (!isTaskRoot) {
+            onBackPressedDispatcher.onBackPressed()
+            return true
+        }
+        return super.onSupportNavigateUp()
+    }
+
     private fun save() {
         val component = (application as HabitsApplication).component
         val habit = component.modelFactory.buildHabit()
