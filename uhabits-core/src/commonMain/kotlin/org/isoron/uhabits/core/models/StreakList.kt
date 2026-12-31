@@ -45,28 +45,30 @@ class StreakList {
     ) {
         list.clear()
         val today = getToday()
-        val dates = computedEntries
+        val entries = computedEntries
             .getByInterval(from, to)
             .filter {
                 !it.date.isNewerThan(today) && it.completed
             }
-            .map { it.date }
-            .toTypedArray()
 
-        if (dates.isEmpty()) return
+        if (entries.isEmpty()) return
 
-        var begin = dates[0]
-        var end = dates[0]
-        for (i in 1 until dates.size) {
-            val current = dates[i]
+        var begin = entries[0].date
+        var end = entries[0].date
+        var count = if (entries[0].value == Entry.SKIP) 0 else 1
+        for (i in 1 until entries.size) {
+            val entry = entries[i]
+            val current = entry.date
             if (current == begin.minus(1)) {
                 begin = current
+                if (entry.value != Entry.SKIP) count++
             } else {
-                list.add(Streak(begin, end))
+                if (count > 0) list.add(Streak(begin, end, count))
                 begin = current
                 end = current
+                count = if (entry.value == Entry.SKIP) 0 else 1
             }
         }
-        list.add(Streak(begin, end))
+        if (count > 0) list.add(Streak(begin, end, count))
     }
 }

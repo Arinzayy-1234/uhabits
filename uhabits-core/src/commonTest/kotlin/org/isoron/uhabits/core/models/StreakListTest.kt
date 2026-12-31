@@ -76,6 +76,113 @@ class StreakListTest : BaseUnitTest() {
         habit.recompute()
         val best = habit.streaks.getBest(10)
         assertEquals(1, best.size)
+        assertEquals(2, best[0].length)
+        assertEquals(today.minus(2), best[0].start)
+        assertEquals(today, best[0].end)
+    }
+
+    @Test
+    fun testGetBest_trailingSkipMaintainsYesNoStreakWithoutIncrementing() {
+        habit.originalEntries.clear()
+        with(habit.originalEntries) {
+            add(Entry(today, Entry.NO))
+            add(Entry(today.minus(1), Entry.SKIP))
+            add(Entry(today.minus(2), Entry.YES_MANUAL))
+            add(Entry(today.minus(3), Entry.YES_MANUAL))
+        }
+        habit.recompute()
+        val best = habit.streaks.getBest(10)
+        assertEquals(1, best.size)
+        assertEquals(2, best[0].length)
+        assertEquals(today.minus(3), best[0].start)
+        assertEquals(today.minus(1), best[0].end)
+    }
+
+    @Test
+    fun testGetBest_middleSkipMaintainsYesNoStreakWithoutIncrementing() {
+        habit.originalEntries.clear()
+        with(habit.originalEntries) {
+            add(Entry(today, Entry.YES_MANUAL))
+            add(Entry(today.minus(1), Entry.SKIP))
+            add(Entry(today.minus(2), Entry.YES_MANUAL))
+        }
+        habit.recompute()
+        val best = habit.streaks.getBest(10)
+        assertEquals(1, best.size)
+        assertEquals(2, best[0].length)
+        assertEquals(today.minus(2), best[0].start)
+        assertEquals(today, best[0].end)
+    }
+
+    @Test
+    fun testGetBest_trailingSkipMaintainsNumericalAtLeastStreakWithoutIncrementing() {
+        habit = fixtures.createEmptyNumericalHabit(NumericalHabitType.AT_LEAST)
+        with(habit.originalEntries) {
+            add(Entry(today, Entry.SKIP))
+            add(Entry(today.minus(1), 2000))
+            add(Entry(today.minus(2), 2000))
+        }
+        habit.recompute()
+        val best = habit.streaks.getBest(10)
+        assertEquals(1, best.size)
+        assertEquals(2, best[0].length)
+        assertEquals(today.minus(2), best[0].start)
+        assertEquals(today, best[0].end)
+    }
+
+    @Test
+    fun testGetBest_skipMaintainsNumericalAtMostStreakWithoutIncrementing() {
+        habit = fixtures.createEmptyNumericalHabit(NumericalHabitType.AT_MOST)
+        with(habit.originalEntries) {
+            add(Entry(today, 1000))
+            add(Entry(today.minus(1), Entry.SKIP))
+            add(Entry(today.minus(2), 1000))
+        }
+        habit.recompute()
+        val best = habit.streaks.getBest(10)
+        assertEquals(1, best.size)
+        assertEquals(2, best[0].length)
+        assertEquals(today.minus(2), best[0].start)
+        assertEquals(today, best[0].end)
+    }
+
+    @Test
+    fun testGetBest_onlySkipsProducesNoStreak() {
+        habit.originalEntries.clear()
+        with(habit.originalEntries) {
+            add(Entry(today, Entry.SKIP))
+            add(Entry(today.minus(1), Entry.SKIP))
+        }
+        habit.recompute()
+        assertEquals(0, habit.streaks.getBest(10).size)
+
+        habit = fixtures.createEmptyNumericalHabit(NumericalHabitType.AT_LEAST)
+        with(habit.originalEntries) {
+            add(Entry(today, Entry.SKIP))
+            add(Entry(today.minus(1), Entry.SKIP))
+        }
+        habit.recompute()
+        assertEquals(0, habit.streaks.getBest(10).size)
+    }
+
+    @Test
+    fun testGetBest_rankingUsesNonSkippedLength() {
+        habit.originalEntries.clear()
+        with(habit.originalEntries) {
+            add(Entry(today, Entry.YES_MANUAL))
+            add(Entry(today.minus(1), Entry.YES_MANUAL))
+            add(Entry(today.minus(2), Entry.YES_MANUAL))
+            add(Entry(today.minus(3), Entry.NO))
+            add(Entry(today.minus(4), Entry.YES_MANUAL))
+            add(Entry(today.minus(5), Entry.SKIP))
+            add(Entry(today.minus(6), Entry.SKIP))
+            add(Entry(today.minus(7), Entry.YES_MANUAL))
+        }
+        habit.recompute()
+        val best = habit.streaks.getBest(1)
+        assertEquals(1, best.size)
         assertEquals(3, best[0].length)
+        assertEquals(today.minus(2), best[0].start)
+        assertEquals(today, best[0].end)
     }
 }
