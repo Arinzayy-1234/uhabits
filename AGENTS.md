@@ -23,6 +23,16 @@
 
 Do **not** make drive-by whitespace, formatting, or import-order edits in existing files — they cause unnecessary merge conflicts.
 
+## Verify-Before-Fix Rule
+
+- For every bug-fix task, reproduce and verify that the problem actually exists **FIRST** (via relevant tests, manifest/code tracing, or failing checks) before making fix edits. Report the observed failure/root cause before or alongside the fix.
+
+## Non-Regression & Fork-Compatibility Rule
+
+- Fixes and new features must not corrupt or break existing functionalities (including fork-specific debug settings such as `applicationIdSuffix = ".arinze"`).
+- Inspect related callers, manifests, activities, and tests for side effects; if a change introduces or exposes a regression in another area, fix it within the scope (or split into a separate scoped commit if unrelated) and run the relevant Gradle unit tests (`:uhabits-core:jvmTest`, `:uhabits-android:testDebugUnitTest`, etc.) to confirm.
+- Keep the existing Build & Test Split Rule intact: run unit tests yourself, do **NOT** run `:uhabits-android:assembleDebug` or `adb install -r`.
+
 ## Build & Test Split Rule (Credit-Conscious Workflow)
 
 - The agent **MUST** always run the relevant Gradle unit tests (`:uhabits-core:jvmTest`, `:uhabits-android:testDebugUnitTest`, etc.) itself to verify a fix works before reporting completion.
